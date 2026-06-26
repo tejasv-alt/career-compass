@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>CareerCompass AI — From Confusion to Career Clarity</title>
+<meta name="description" content="CareerCompass AI helps students discover suitable careers, understand educational pathways, close skill gaps, and build actionable roadmaps." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='18' fill='%23131B45' stroke='%237C5CFA' stroke-width='2.2'/%3E%3Cpath d='M20 20 L28 12' stroke='%23A78BFA' stroke-width='2.6' stroke-linecap='round'/%3E%3Ccircle cx='20' cy='20' r='2.6' fill='%2322C55E'/%3E%3C/svg%3E" />
+</head>
+<body>
+
+<!-- Ambient background -->
+<div class="bg-field" aria-hidden="true">
+  <div class="bg-orb orb-violet"></div>
+  <div class="bg-orb orb-green"></div>
+  <div class="bg-orb orb-blue"></div>
+  <div class="bg-grid"></div>
+</div>
+
+<!-- ============ NAV ============ -->
+<header class="navbar" id="navbar">
+  <div class="nav-inner">
+    <button class="brand" data-nav="home" aria-label="Go to home">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 40 40" width="28" height="28"><circle cx="20" cy="20" r="18" fill="none" stroke="currentColor" stroke-width="2.2" opacity=".55"/><path d="M20 20 L28 12" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><circle cx="20" cy="20" r="2.6" fill="currentColor"/></svg>
+      </span>
+      <span class="brand-text">CareerCompass <span class="brand-ai">AI</span></span>
+    </button>
+
+    <nav class="nav-links" id="navLinks">
+      <button class="nav-link" data-nav="assessment">Career DNA</button>
+      <button class="nav-link" data-nav="mentor">AI Mentor</button>
+      <button class="nav-link" data-nav="explorer">Explorer</button>
+      <button class="nav-link" data-nav="skillgap">Skill Gap</button>
+      <button class="nav-link" data-nav="roadmap">Roadmap</button>
+      <button class="nav-link" data-nav="examhub">Exams &amp; Scholarships</button>
+      <button class="nav-link" data-nav="planner">Study Planner</button>
+      <button class="nav-link" data-nav="lost">I Am Lost</button>
+    </nav>
+
+    <div class="nav-actions">
+      <button class="btn btn-ghost btn-sm" data-nav="dashboard">
+        <span class="xp-pill" id="navXpPill">Lv 1 · 0 XP</span>
+        Dashboard
+      </button>
+      <button class="hamburger" id="hamburgerBtn" aria-label="Open menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+  <div class="mobile-menu" id="mobileMenu"></div>
+</header>
+
+<main id="appRoot">
+
+  <!-- ============================================================ HOME -->
+  <section class="view" id="view-home" data-view="home">
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">AI Career Guidance Platform</p>
+        <h1 class="hero-title">From <span class="text-fog">Confusion</span> to<br/><span class="text-clarity">Career Clarity.</span></h1>
+        <p class="hero-sub">CareerCompass AI maps your interests, strengths, and goals onto real career paths — then builds the exact roadmap of skills, exams, and milestones to get you there.</p>
+        <div class="hero-cta-row">
+          <button class="btn btn-primary btn-lg" data-nav="assessment">Take the Career DNA Test</button>
+          <button class="btn btn-outline btn-lg" data-nav="lost">I don't know where to start</button>
+        </div>
+        <div class="hero-stats">
+          <div class="hstat"><span class="hstat-num">18</span><span class="hstat-label">Careers mapped</span></div>
+          <div class="hstat"><span class="hstat-num">14</span><span class="hstat-label">Entrance exams</span></div>
+          <div class="hstat"><span class="hstat-num">6</span><span class="hstat-label">Trait dimensions</span></div>
+        </div>
+      </div>
+
+      <div class="hero-visual" aria-hidden="true">
+        <div class="compass-stage" id="heroCompass">
+          <svg viewBox="0 0 320 320" class="compass-svg">
+            <circle cx="160" cy="160" r="148" class="compass-ring ring-outer"/>
+            <circle cx="160" cy="160" r="112" class="compass-ring ring-mid"/>
+            <circle cx="160" cy="160" r="76" class="compass-ring ring-inner"/>
+            <g class="compass-ticks"></g>
+            <g class="fog-cluster" id="fogCluster"></g>
+            <g class="compass-needle" id="heroNeedle">
+              <path d="M160 160 L160 48" class="needle-main"/>
+              <path d="M160 160 L160 220" class="needle-tail"/>
+              <circle cx="160" cy="160" r="7" class="needle-hub"/>
+            </g>
+            <text x="160" y="300" class="compass-caption" text-anchor="middle">CLARITY</text>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <section class="journey">
+      <p class="section-eyebrow">Your Path Through The Platform</p>
+      <h2 class="section-title">One guided journey, not a pile of disconnected tools.</h2>
+      <div class="journey-track">
+        <div class="journey-step" data-nav="assessment"><span class="jstep-icon">🧬</span><h3>Career DNA</h3><p>Discover your trait profile through an interactive assessment.</p></div>
+        <div class="journey-step" data-nav="explorer"><span class="jstep-icon">🧭</span><h3>Explore Matches</h3><p>See careers ranked to your profile, with real detail on each.</p></div>
+        <div class="journey-step" data-nav="skillgap"><span class="jstep-icon">🔍</span><h3>Find Your Gaps</h3><p>Compare what you have against what your dream career needs.</p></div>
+        <div class="journey-step" data-nav="roadmap"><span class="jstep-icon">🛣️</span><h3>Get a Roadmap</h3><p>A staged plan from where you are to where you're going.</p></div>
+        <div class="journey-step" data-nav="dashboard"><span class="jstep-icon">📊</span><h3>Track Progress</h3><p>Every step logged, every milestone visible, on your dashboard.</p></div>
+      </div>
+    </section>
+
+    <section class="features-grid-section">
+      <p class="section-eyebrow">Inside The Platform</p>
+      <h2 class="section-title">Nine tools. One clear direction.</h2>
+      <div class="feature-grid">
+        <div class="glass feature-card" data-nav="mentor"><span class="fc-icon">🤖</span><h3>AI Career Mentor</h3><p>Tell it your interests and goals — get personalised suggestions with reasoning.</p></div>
+        <div class="glass feature-card" data-nav="assessment"><span class="fc-icon">🧬</span><h3>Career DNA Assessment</h3><p>An 18-question trait test that maps your natural strengths to careers.</p></div>
+        <div class="glass feature-card" data-nav="roadmap"><span class="fc-icon">🛣️</span><h3>Roadmap Generator</h3><p>Visual timeline from your current stage to your target career.</p></div>
+        <div class="glass feature-card" data-nav="skillgap"><span class="fc-icon">🔍</span><h3>Skill Gap Analyzer</h3><p>See exactly what's missing between you and your dream role.</p></div>
+        <div class="glass feature-card" data-nav="explorer"><span class="fc-icon">🗺️</span><h3>Career Explorer</h3><p>Browse 18 careers across 7 categories with salary, demand &amp; growth data.</p></div>
+        <div class="glass feature-card" data-nav="examhub"><span class="fc-icon">🎓</span><h3>Exam &amp; Scholarship Hub</h3><p>Entrance exams and scholarships with eligibility and prep tips.</p></div>
+        <div class="glass feature-card" data-nav="planner"><span class="fc-icon">🗓️</span><h3>AI Study Planner</h3><p>Turn a goal and weekly hours into a real, staged study schedule.</p></div>
+        <div class="glass feature-card" data-nav="lost"><span class="fc-icon">🔦</span><h3>"I Am Lost" Mode</h3><p>No idea what you want? Answer a few simple questions to find direction.</p></div>
+        <div class="glass feature-card" data-nav="dashboard"><span class="fc-icon">📊</span><h3>Personal Dashboard</h3><p>Saved careers, skill progress, goals, and achievements — all in one place.</p></div>
+      </div>
+    </section>
+
+    <section class="cta-band">
+      <div class="glass cta-card">
+        <h2>Confused about your career? That's exactly where this starts.</h2>
+        <p>Most students don't lack potential — they lack a clear map. Take the 5-minute Career DNA Assessment and get yours.</p>
+        <button class="btn btn-primary btn-lg" data-nav="assessment">Start My Assessment</button>
+      </div>
+    </section>
+  </section>
+
+  <!-- ============================================================ ASSESSMENT -->
+  <section class="view" id="view-assessment" data-view="assessment">
+    <div class="view-header">
+      <p class="section-eyebrow">Career DNA Assessment</p>
+      <h2 class="section-title">Eighteen questions. One clear profile.</h2>
+      <p class="view-sub">Answer honestly — there's no right answer, only your answer. Takes about 5 minutes.</p>
+    </div>
+
+    <div id="assessmentIntro" class="glass panel intro-panel">
+      <div class="trait-preview">
+        <div class="trait-chip" data-trait="analytical">Analytical Thinking</div>
+        <div class="trait-chip" data-trait="creative">Creative Expression</div>
+        <div class="trait-chip" data-trait="social">People &amp; Communication</div>
+        <div class="trait-chip" data-trait="leadership">Leadership &amp; Drive</div>
+        <div class="trait-chip" data-trait="technical">Technical Aptitude</div>
+        <div class="trait-chip" data-trait="detail">Precision &amp; Discipline</div>
+      </div>
+      <p>We'll score you across six trait dimensions, then match your profile against 18 real careers and explain exactly why each one fits.</p>
+      <button class="btn btn-primary btn-lg" id="startAssessmentBtn">Begin Assessment</button>
+    </div>
+
+    <div id="assessmentRunner" class="glass panel hidden">
+      <div class="progress-track"><div class="progress-fill" id="assessmentProgressFill"></div></div>
+      <p class="q-count" id="qCount">Question 1 of 18</p>
+      <h3 class="q-text" id="qText"></h3>
+      <div class="likert" id="likertOptions">
+        <button class="likert-opt" data-val="1">Strongly<br/>Disagree</button>
+        <button class="likert-opt" data-val="2">Disagree</button>
+        <button class="likert-opt" data-val="3">Neutral</button>
+        <button class="likert-opt" data-val="4">Agree</button>
+        <button class="likert-opt" data-val="5">Strongly<br/>Agree</button>
+      </div>
+      <div class="q-nav">
+        <button class="btn btn-ghost" id="qBackBtn">Back</button>
+      </div>
+    </div>
+
+    <div id="assessmentResults" class="hidden"></div>
+  </section>
+
+  <!-- ============================================================ AI MENTOR -->
+  <section class="view" id="view-mentor" data-view="mentor">
+    <div class="view-header">
+      <p class="section-eyebrow">AI Career Mentor</p>
+      <h2 class="section-title">Tell it about yourself. Get a reasoned shortlist.</h2>
+      <p class="view-sub">The more specific you are, the sharper the recommendations.</p>
+    </div>
+
+    <div class="mentor-layout">
+      <form class="glass panel mentor-form" id="mentorForm">
+        <label class="field">
+          <span>What are your favourite subjects? <i>(comma separated)</i></span>
+          <input type="text" id="mentorSubjects" placeholder="e.g. Maths, Computer Science, Economics" />
+        </label>
+        <label class="field">
+          <span>What interests or hobbies energise you?</span>
+          <input type="text" id="mentorInterests" placeholder="e.g. building apps, debating, drawing, solving puzzles" />
+        </label>
+        <label class="field">
+          <span>What would people say you're naturally good at?</span>
+          <input type="text" id="mentorStrengths" placeholder="e.g. explaining things clearly, organising people" />
+        </label>
+        <div class="field-row">
+          <label class="field">
+            <span>Current stage</span>
+            <select id="mentorStage">
+              <option value="class10">Class 9–10</option>
+              <option value="class12" selected>Class 11–12</option>
+              <option value="ug">Undergraduate</option>
+              <option value="grad">Graduate / Working</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>Preferred work style</span>
+            <select id="mentorWorkstyle">
+              <option value="independent">Independent / Deep focus</option>
+              <option value="team">Team-based &amp; collaborative</option>
+              <option value="leadership">Leading &amp; deciding</option>
+              <option value="creative">Creative &amp; expressive</option>
+            </select>
+          </label>
+        </div>
+        <label class="field">
+          <span>What does success look like for you in 10 years? <i>(optional)</i></span>
+          <textarea id="mentorGoals" rows="3" placeholder="e.g. financially independent, solving real problems, respected expert..."></textarea>
+        </label>
+        <button type="submit" class="btn btn-primary btn-lg">Generate My Career Suggestions</button>
+      </form>
+
+      <div class="mentor-results" id="mentorResults">
+        <div class="glass panel placeholder-panel">
+          <span class="ph-icon">🤖</span>
+          <p>Fill in the form and your AI-generated shortlist will appear here, with reasoning for every suggestion.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ EXPLORER -->
+  <section class="view" id="view-explorer" data-view="explorer">
+    <div class="view-header">
+      <p class="section-eyebrow">Career Explorer</p>
+      <h2 class="section-title">18 careers. 7 categories. Real detail.</h2>
+      <p class="view-sub">Browse by category or search directly — tap a card for the full breakdown.</p>
+    </div>
+
+    <div class="explorer-controls">
+      <input type="text" id="explorerSearch" class="search-input" placeholder="Search careers (e.g. design, finance, doctor)..." />
+      <div class="chip-row" id="categoryChips"></div>
+    </div>
+
+    <div class="explorer-grid" id="explorerGrid"></div>
+  </section>
+
+  <!-- Career detail modal -->
+  <div class="modal-overlay hidden" id="careerModalOverlay">
+    <div class="glass modal-card" id="careerModalCard"></div>
+  </div>
+
+  <!-- ============================================================ SKILL GAP -->
+  <section class="view" id="view-skillgap" data-view="skillgap">
+    <div class="view-header">
+      <p class="section-eyebrow">Skill Gap Analyzer</p>
+      <h2 class="section-title">What you have. What's missing. What to do next.</h2>
+      <p class="view-sub">Pick a dream career, tell us what you already know, and we'll build your closing plan.</p>
+    </div>
+
+    <div class="glass panel">
+      <label class="field">
+        <span>Choose your dream career</span>
+        <select id="skillgapCareerSelect"></select>
+      </label>
+      <div id="skillgapSkillPicker"></div>
+      <button class="btn btn-primary btn-lg" id="skillgapAnalyzeBtn">Analyze My Gap</button>
+    </div>
+
+    <div id="skillgapResults"></div>
+  </section>
+
+  <!-- ============================================================ ROADMAP -->
+  <section class="view" id="view-roadmap" data-view="roadmap">
+    <div class="view-header">
+      <p class="section-eyebrow">Career Roadmap Generator</p>
+      <h2 class="section-title">From where you stand to where you're going.</h2>
+      <p class="view-sub">Pick a target career and your current stage — get a staged, trackable timeline.</p>
+    </div>
+
+    <div class="glass panel roadmap-setup">
+      <label class="field">
+        <span>Target career</span>
+        <select id="roadmapCareerSelect"></select>
+      </label>
+      <label class="field">
+        <span>Your current stage</span>
+        <select id="roadmapStageSelect">
+          <option value="class10">Class 9–10</option>
+          <option value="class12">Class 11–12</option>
+          <option value="ug">Undergraduate</option>
+          <option value="grad">Graduate / Early Career</option>
+        </select>
+      </label>
+      <button class="btn btn-primary btn-lg" id="roadmapGenerateBtn">Generate Roadmap</button>
+    </div>
+
+    <div id="roadmapOutput"></div>
+  </section>
+
+  <!-- ============================================================ EXAM HUB -->
+  <section class="view" id="view-examhub" data-view="examhub">
+    <div class="view-header">
+      <p class="section-eyebrow">Exam &amp; Scholarship Hub</p>
+      <h2 class="section-title">Every gate, mapped — with the keys to open it.</h2>
+      <p class="view-sub">Search entrance exams and scholarships by name, career, or stream.</p>
+    </div>
+
+    <div class="examhub-tabs">
+      <button class="tab-btn active" data-tab="exams">Entrance Exams</button>
+      <button class="tab-btn" data-tab="scholarships">Scholarships</button>
+    </div>
+
+    <input type="text" id="examhubSearch" class="search-input" placeholder="Search exams or scholarships..." />
+
+    <div id="examList" class="exam-grid"></div>
+    <div id="scholarshipList" class="exam-grid hidden"></div>
+  </section>
+
+  <!-- ============================================================ STUDY PLANNER -->
+  <section class="view" id="view-planner" data-view="planner">
+    <div class="view-header">
+      <p class="section-eyebrow">AI Study Planner</p>
+      <h2 class="section-title">Turn a goal and your free hours into a real plan.</h2>
+      <p class="view-sub">We'll generate a staged weekly schedule with milestones you can track.</p>
+    </div>
+
+    <form class="glass panel planner-form" id="plannerForm">
+      <label class="field">
+        <span>What are you preparing for?</span>
+        <select id="plannerGoal"></select>
+      </label>
+      <div class="field-row">
+        <label class="field">
+          <span>Hours available per week</span>
+          <input type="number" id="plannerHours" min="2" max="60" value="10" />
+        </label>
+        <label class="field">
+          <span>Weeks until your target date</span>
+          <input type="number" id="plannerWeeks" min="2" max="52" value="12" />
+        </label>
+      </div>
+      <button type="submit" class="btn btn-primary btn-lg">Generate Study Plan</button>
+    </form>
+
+    <div id="plannerOutput"></div>
+  </section>
+
+  <!-- ============================================================ I AM LOST -->
+  <section class="view" id="view-lost" data-view="lost">
+    <div class="view-header">
+      <p class="section-eyebrow">"I Am Lost" Mode</p>
+      <h2 class="section-title">No idea what you want? Let's narrow it down together.</h2>
+      <p class="view-sub">A handful of simple questions — no jargon, no pressure.</p>
+    </div>
+    <div class="glass panel" id="lostModePanel"></div>
+  </section>
+
+  <!-- ============================================================ DASHBOARD -->
+  <section class="view" id="view-dashboard" data-view="dashboard">
+    <div class="view-header">
+      <p class="section-eyebrow">Personal Dashboard</p>
+      <h2 class="section-title" id="dashboardGreeting">Your Career Command Centre</h2>
+      <p class="view-sub">Everything you've discovered, saved, and started — in one place.</p>
+    </div>
+
+    <div class="dash-top-grid">
+      <div class="glass dash-card level-card" id="dashLevelCard"></div>
+      <div class="glass dash-card" id="dashProfileCard"></div>
+      <div class="glass dash-card" id="dashBadgesCard"></div>
+    </div>
+
+    <div class="dash-grid">
+      <div class="glass dash-panel" id="dashSavedCareers"></div>
+      <div class="glass dash-panel" id="dashSkillGaps"></div>
+      <div class="glass dash-panel" id="dashGoals"></div>
+      <div class="glass dash-panel" id="dashRecommendations"></div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="brand-text small">CareerCompass <span class="brand-ai">AI</span></div>
+    <p>From Confusion to Career Clarity. All your progress is saved locally in this browser.</p>
+    <button class="btn btn-ghost btn-sm" id="resetDataBtn">Reset my data</button>
+  </div>
+</footer>
+
+<div class="toast-stack" id="toastStack"></div>
+
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
